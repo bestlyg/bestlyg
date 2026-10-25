@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import type Less from 'less';
 
 // Run fixtures in native Node, so the test runner cannot mask ESM loading errors.
-export function renderFixture(testUrl) {
+export function renderFixture(testUrl: string | URL): string {
     return execFileSync(
         process.execPath,
         [fileURLToPath(import.meta.url), fileURLToPath(new URL('../', testUrl))],
@@ -21,8 +22,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.chdir(root);
     const require = createRequire(path.join(root, 'package.json'));
     const { default: less } = await import(pathToFileURL(require.resolve('less')).href);
-    const plugins = [];
-    const addPlugin = async (entry, options) => {
+    const plugins: Less.Plugin[] = [];
+    const addPlugin = async (entry: string, options?: string) => {
         const { default: Plugin } = await import(pathToFileURL(entry).href);
         const plugin = new Plugin();
         if (options) plugin.setOptions(options);

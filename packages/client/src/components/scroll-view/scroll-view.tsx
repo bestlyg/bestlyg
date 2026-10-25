@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollController, ScrollPosition, ScrollViewProvider } from './utils';
-import { debounce } from 'lodash';
+import { useDebounceFn } from 'ahooks';
 import { useScrollController, useResize, useScrollbarVisible } from './hooks';
 import clsx from 'clsx';
 import { Resizing } from './resizing';
@@ -64,13 +64,14 @@ export const ScrollView = React.forwardRef<ScrollController, ScrollViewProps>((p
         },
     });
 
-    const { getScrollTop, getScrollBottom } = scrollController.controller;
+    const { controller, containerRef } = scrollController;
+    const { getScrollTop, getScrollBottom } = controller;
     const isNearTopRef = React.useRef(false);
     const isNearBottomRef = React.useRef(false);
 
     const { onScroll: handleScrollbarVisibility } = useScrollbarVisible({
         onVisibleChange: (visible) => {
-            const dom = scrollController.containerRef.current;
+            const dom = containerRef.current;
             if (!dom) return;
             if (visible) {
                 dom.classList.add(styles.showScrollbarThumb);
@@ -80,20 +81,17 @@ export const ScrollView = React.forwardRef<ScrollController, ScrollViewProps>((p
         },
     });
 
-    React.useImperativeHandle(ref, () => scrollController.controller, [
-        scrollController.controller,
-    ]);
+    React.useImperativeHandle(ref, () => controller, [controller]);
 
-    const updateScrollStatus = React.useMemo(
-        () =>
-            debounce((position: ScrollPosition) => {
-                scrollStatusRef.current = position;
-            }, 100),
-        [],
+    const { run: updateScrollStatus } = useDebounceFn(
+        (position: ScrollPosition) => {
+            scrollStatusRef.current = position;
+        },
+        { wait: 100 },
     );
 
     const { handleResize } = useResize({
-        controller: scrollController.controller,
+        controller,
         enable: !reverse && bottomAttaching,
     });
 
@@ -152,8 +150,7 @@ export const ScrollView = React.forwardRef<ScrollController, ScrollViewProps>((p
     };
 
     const renderContent = (): React.ReactNode => {
-        const content =
-            typeof children === 'function' ? children(scrollController.controller) : children;
+        const content = typeof children === 'function' ? children(controller) : children;
         if (reverse) {
             return content;
         }
@@ -176,22 +173,17 @@ export const ScrollView = React.forwardRef<ScrollController, ScrollViewProps>((p
     };
 
     return (
-        <ScrollViewProvider
-            containerRef={scrollController.containerRef}
-            controller={scrollController.controller}
-        >
+        <ScrollViewProvider containerRef={containerRef} controller={controller}>
             <div className={clsx(styles.scrollView, className)} style={style}>
                 {before && (
                     <div className={styles.before}>
-                        {typeof before === 'function'
-                            ? before(scrollController.controller)
-                            : before}
+                        {typeof before === 'function' ? before(controller) : before}
                     </div>
                 )}
 
                 <div className={clsx(styles.content)}>
                     <div
-                        ref={scrollController.containerRef}
+                        ref={containerRef}
                         className={clsx(styles.scrollable, scrollableClassName, {
                             [styles.reverse]: reverse,
                             [styles.showScrollbar]: showScrollbar,
@@ -205,7 +197,7 @@ export const ScrollView = React.forwardRef<ScrollController, ScrollViewProps>((p
                         {innerBefore && (
                             <div className={styles.before}>
                                 {typeof innerBefore === 'function'
-                                    ? innerBefore(scrollController.controller)
+                                    ? innerBefore(controller)
                                     : innerBefore}
                             </div>
                         )}
@@ -214,7 +206,7 @@ export const ScrollView = React.forwardRef<ScrollController, ScrollViewProps>((p
 
                 {after && (
                     <div className={clsx(styles.after)}>
-                        {typeof after === 'function' ? after(scrollController.controller) : after}
+                        {typeof after === 'function' ? after(controller) : after}
                     </div>
                 )}
             </div>

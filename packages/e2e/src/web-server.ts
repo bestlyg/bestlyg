@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
-import { getProjectConfig, loadConfig } from './config';
-import { PACKAGE_ROOT } from './paths';
+import { getProjectConfig, loadConfig } from './config.ts';
+import { PACKAGE_ROOT } from './paths.ts';
 
 export default async function setup() {
     const root = await loadConfig();

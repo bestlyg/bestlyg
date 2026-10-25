@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
+        "strict": true,
+        "noImplicitAny": false,
+        "skipLibCheck": true,
+        "types": ["node"]
+    },
+    "include": [
+        "scripts/**/*.mts",
+        "packages/**/scripts/**/*.ts",
+        "packages/e2e/src/**/*.ts",
+        "packages/e2e/**/*.config.ts",
+        "packages/npm/xidl/packages/playground/src/**/*.ts",
+        "packages/npm/less-plugins/*.mts"
+    ],
+    "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/*.test.ts",
+        "**/*.spec.ts",
+        "**/rslib.config.ts",
+        "packages/shared/core-shared/scripts/playground.ts"
+    ]
+}

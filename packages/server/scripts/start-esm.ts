@@ -12,7 +12,7 @@ child.on('error', (error) => {
     console.error(error);
     process.exitCode = 1;
 });
-for (const signal of ['SIGTERM', 'SIGINT']) {
+for (const signal of ['SIGTERM', 'SIGINT'] as const) {
     process.on(signal, () => child.kill(signal));
 }
 child.on('exit', (code, signal) => {

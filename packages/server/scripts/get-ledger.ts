@@ -1,4 +1,4 @@
-import { getLedgerList, createRequest } from './utils';
+import { getLedgerList, createRequest } from './utils.ts';
 
 async function main() {
     const request = await createRequest();

@@ -40,15 +40,18 @@ function DocsSkeleton() {
     );
 }
 
+function DocsContent({ link }: { link: string }) {
+    const [promise] = React.useState(() => fetchReadableStaticFile(link));
+    return <Suspense fallback={<DocsSkeleton />} promise={promise} Component={Doc} />;
+}
+
 export default function Docs() {
     const setSummaryNode = useSetAtom(summaryNodeAtom);
     const params = useParams();
     const link = params['*'];
-    const [promise, setPromise] = React.useState(() => fetchReadableStaticFile(link));
     useEffect(() => {
-        setPromise(() => fetchReadableStaticFile(link));
         setSummaryNode(<MarkdownSummary />);
     }, [link]);
     if (!link) return <DocsSkeleton />;
-    return <Suspense fallback={<DocsSkeleton />} promise={promise} Component={Doc} />;
+    return <DocsContent key={link} link={link} />;
 }

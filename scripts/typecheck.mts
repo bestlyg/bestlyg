@@ -8,8 +8,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(import.meta.url);
 const compiler = path.join(path.dirname(require.resolve('typescript/package.json')), 'bin/tsc');
 const version: string = require('typescript/package.json').version;
-const configs = ['tsconfig.json'];
-for await (const filename of glob('packages/**/tsconfig*.json', {
+const configs: string[] = [];
+for await (const filename of glob(['tsconfig*.json', 'packages/**/tsconfig*.json'], {
     cwd: root,
     exclude: [
         '**/node_modules/**',
@@ -21,6 +21,7 @@ for await (const filename of glob('packages/**/tsconfig*.json', {
 })) {
     configs.push(filename);
 }
+configs.sort();
 
 const failures: string[] = [];
 let next = 0;

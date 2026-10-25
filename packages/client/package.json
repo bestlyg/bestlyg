@@ -9,7 +9,7 @@
         "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 vite build",
         "lint": "oxlint .",
         "preview": "vite preview",
-        "deploy": "node scripts/deploy.mjs"
+        "deploy": "node scripts/deploy.ts"
     },
     "dependencies": {
         "@ant-design/cssinjs": "catalog:",

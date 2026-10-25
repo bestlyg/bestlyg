@@ -85,17 +85,8 @@ function LeetCodeProblemSkeleton() {
     );
 }
 
-export default function Leetcode() {
-    const setSummaryNode = useSetAtom(summaryNodeAtom);
-    const params = useParams();
-    const link = params['*'];
-    const [problemPromise, setProblemPromise] = React.useState(fetchLeetcodeProblem);
-
-    useEffect(() => {
-        setProblemPromise(() => fetchLeetcodeProblem(link));
-        setSummaryNode(<MarkdownSummary />);
-    }, [link]);
-    if (!link) return <LeetCodeProblemSkeleton />;
+function LeetcodeContent({ link }: { link: string }) {
+    const [problemPromise] = React.useState(() => fetchLeetcodeProblem(link));
     return (
         <Suspense
             fallback={<LeetCodeProblemSkeleton />}
@@ -103,4 +94,16 @@ export default function Leetcode() {
             Component={LeetCodeProblem}
         />
     );
+}
+
+export default function Leetcode() {
+    const setSummaryNode = useSetAtom(summaryNodeAtom);
+    const params = useParams();
+    const link = params['*'];
+
+    useEffect(() => {
+        setSummaryNode(<MarkdownSummary />);
+    }, [link]);
+    if (!link) return <LeetCodeProblemSkeleton />;
+    return <LeetcodeContent key={link} link={link} />;
 }

@@ -85,5 +85,5 @@
             }
         }
     },
-    "exec": "./scripts/start-esm.mjs"
+    "exec": "./scripts/start-esm.ts"
 }

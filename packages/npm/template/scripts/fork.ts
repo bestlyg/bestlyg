@@ -1,4 +1,3 @@
-import _ from 'lodash';
 import {
     FILE_NAME_PACKAGE_JSON,
     currentPackageInfo,
@@ -17,9 +16,13 @@ logger.info(`Name: ${name}`);
 const npmWorkspacePath = resolve('..');
 const pkgPath = resolve(npmWorkspacePath, name);
 
-const pkgData = _.pick(currentPackageInfo, ['version', 'type', 'author', 'repository', 'license']);
-
-Object.assign(pkgData, { name });
+const fields = ['version', 'type', 'author', 'repository', 'license'];
+const pkgData = {
+    ...Object.fromEntries(
+        Object.entries(currentPackageInfo).filter(([key]) => fields.includes(key)),
+    ),
+    name,
+};
 
 await fs.ensureDir(resolve(pkgPath));
 await fs.writeFile(resolve(pkgPath, FILE_NAME_PACKAGE_JSON), JSON.stringify(pkgData, null, 4));

@@ -1,13 +1,11 @@
 import { expect, test } from '@rstest/core';
 import { spawnSync } from 'node:child_process';
 import { cp, mkdtemp, mkdir, readFile, rm, symlink } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
-const require = createRequire(import.meta.url);
 
 async function runGenerator(includeProto: boolean) {
     const root = await mkdtemp(path.join(os.tmpdir(), 'xidl-playground-test-'));
@@ -22,11 +20,11 @@ async function runGenerator(includeProto: boolean) {
                 recursive: true,
             });
         }
-        const result = spawnSync(
-            process.execPath,
-            [require.resolve('tsx/cli'), path.join(fixture, 'src/index.ts')],
-            { cwd: fixture, encoding: 'utf8', timeout: 20_000 },
-        );
+        const result = spawnSync(process.execPath, [path.join(fixture, 'src/index.ts')], {
+            cwd: fixture,
+            encoding: 'utf8',
+            timeout: 20_000,
+        });
         if (result.error) throw result.error;
         const outputs: Record<string, string> = {};
         if (includeProto && result.status === 0) {

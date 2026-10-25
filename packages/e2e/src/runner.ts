@@ -9,14 +9,14 @@ import {
     listProjects,
     listScripts,
     loadConfig,
-} from './config';
-import { PACKAGE_ROOT, RSTEST_CONFIG_PATH } from './paths';
+} from './config.ts';
+import { PACKAGE_ROOT, RSTEST_CONFIG_PATH } from './paths.ts';
 import {
     BESTLYG_E2E_TARGET_ENV_OVERRIDES,
     parseTargetEnvOverrideArgs,
     serializeTargetEnvOverrides,
-} from './target-env-overrides';
-import type { BestlygE2EScriptConfig } from './types';
+} from './target-env-overrides.ts';
+import type { BestlygE2EScriptConfig } from './types.ts';
 
 const require = createRequire(import.meta.url);
 const DEFAULT_RUN_CONCURRENCY = 1;

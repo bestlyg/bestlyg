@@ -1,6 +1,6 @@
-import { defineProjectConfig } from '../../src';
-import { BESTLYG_ENVIRONMENTS, resolveBestlygTargetEnv } from './environments';
-import { loadBestlygEnv } from './env';
+import { defineProjectConfig } from '../../src/index.ts';
+import { BESTLYG_ENVIRONMENTS, resolveBestlygTargetEnv } from './environments.ts';
+import { loadBestlygEnv } from './env.ts';
 
 const env = loadBestlygEnv();
 const { targetEnv, environmentConfig } = resolveBestlygTargetEnv(env.BESTLYG_E2E_TARGET_ENV);

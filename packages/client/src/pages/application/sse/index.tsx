@@ -65,7 +65,6 @@ export default function Sse() {
     const [eventSource, setEventSource] = useState<null | sse.EventSource>(null);
     useEffect(() => {
         if (!eventSource) return;
-        setMd('');
         eventSource.on('onMessage', (msg) => {
             console.log('onMessage', msg);
             if (msg.data) {
@@ -112,6 +111,7 @@ export default function Sse() {
             <Button
                 onClick={() => {
                     eventSource?.abort();
+                    setMd('');
                     setEventSource(new sse.EventSource());
                 }}
             >

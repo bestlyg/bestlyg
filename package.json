@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "private": true,
     "scripts": {
-        "deploy": "node ./scripts/deploy.mjs",
+        "deploy": "node ./scripts/deploy.mts",
         "build": "pnpm -r build",
         "typecheck": "node scripts/typecheck.mts",
         "submodule:update": "git submodule update --init --recursive",
@@ -15,16 +15,16 @@
         "e2e:list": "pnpm --filter @bestlyg/e2e e2e:list",
         "e2e:install": "pnpm --filter @bestlyg/e2e install:browsers",
         "format": "oxfmt \"**/*.{js,mjs,cjs,jsx,tsx,ts,mts,cts,md,json}\" --config ./.oxfmtrc.json",
-        "format:affect": "node ./scripts/format-affect.mjs",
+        "format:affect": "node ./scripts/format-affect.mts",
         "commit": "git-cz",
         "commit:auto": "git pull origin master && git add -A && pnpm run commit && git push --no-verify -u origin master && git push --no-verify -u github master",
-        "script": "zx scripts/main.mjs",
+        "script": "node scripts/main.mts",
         "<!-- 快捷方式 -->": "下面是快捷方式用的",
         "c": "pnpm run commit",
         "ca": "pnpm run commit:auto",
         "test": "rstest run",
         "test:watch": "rstest watch",
-        "test:unit": "rstest run --project code --project server --project core-shared --project server-shared --project input-engine --project generator-helpers --project metadata-file --project package-json-extension --project '@less-plugins/*' --project cscet --project less-plugin-define-var --project uploader --project client-unit --project xidl-playground"
+        "test:unit": "rstest run --config rstest.unit.config.mts"
     },
     "devDependencies": {
         "@bestlyg/cli": "workspace:^",

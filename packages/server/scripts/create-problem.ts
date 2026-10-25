@@ -4,8 +4,11 @@
  */
 
 import dayjs from 'dayjs';
-import { problem as problemFromCreate } from './problem';
-import { getTitleSlugFromURL, DATE_FORMAT_SOLUTION } from '../libs/common/src/services/leetcode';
+import { problem as problemFromCreate } from './problem.ts';
+import {
+    getTitleSlugFromURL,
+    DATE_FORMAT_SOLUTION,
+} from '../libs/common/src/services/leetcode/utils.ts';
 import {
     getProblem,
     createRequest,
@@ -13,7 +16,7 @@ import {
     createProblem,
     updateProblem,
     getProblemWithSlug,
-} from './utils';
+} from './utils.ts';
 
 function descFormat(str: string) {
     return str.endsWith('。') ? str : str + '。';

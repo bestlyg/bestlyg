@@ -8,6 +8,8 @@
         "useDefineForClassFields": false,
         "moduleResolution": "Bundler",
         "allowJs": false,
+        "erasableSyntaxOnly": true,
+        "rewriteRelativeImportExtensions": true,
         "noUnusedLocals": false,
         "experimentalDecorators": true,
         "resolveJsonModule": true,
@@ -22,11 +24,5 @@
         "lib": ["ESNext", "DOM"],
         "types": ["@rstest/core/globals", "node"]
     },
-    "files": [
-        "rstest.config.mts",
-        "scripts/rstest-config.ts",
-        "scripts/typecheck.mts",
-        "scripts/rslib-config.ts"
-    ],
-    "include": ["packages/**/rslib.config.ts"]
+    "include": ["scripts/**/*.ts", "rstest*.config.mts", "packages/**/rslib.config.ts"]
 }

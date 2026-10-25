@@ -21,7 +21,10 @@ it('emits valid gzip and Brotli companions while preserving source assets and ex
         ) {
             throw new Error('Compression plugin hooks are missing');
         }
-        await plugin.configResolved({ root, build: { outDir: '.' } } as ResolvedConfig);
+        await plugin.configResolved.call(
+            {} as never,
+            { root, build: { outDir: '.' } } as ResolvedConfig,
+        );
         await plugin.closeBundle.call({} as never);
         expect(await readFile(path.join(root, 'assets/app.js'))).toEqual(source);
         expect(gunzipSync(await readFile(path.join(root, 'assets/app.js.gz')))).toEqual(source);

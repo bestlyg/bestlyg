@@ -9,25 +9,26 @@ import { Input } from '@/shadcn/ui/input';
 import { Button } from '@/shadcn/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shadcn/ui/card';
 
+const compute24Fns: Record<string, Compute24> = {
+    v1: compute24_v1,
+    v2: compute24_v2,
+    v3: compute24_v3,
+};
+
 export default function Point24() {
-    const compute24Fns: { current: Record<string, Compute24> } = React.useRef({
-        v1: compute24_v1,
-        v2: compute24_v2,
-        v3: compute24_v3,
-    });
     const [numCount, setNumCount] = React.useState(4);
     const getRandomNum = () => new Array(numCount).fill(0).map((_) => randomNum(1, 10));
     const [version, setVersion] = React.useState('v2');
-    const [nums, setNums] = React.useState(getRandomNum());
+    const [nums, setNums] = React.useState(getRandomNum);
     const [target, setTarget] = React.useState(24);
     const [solutions, setSolutions] = React.useState<string[]>([]);
     const compute = () => {
-        const solutions = compute24Fns.current[version](nums, ['+', '-', '*', '/'], target);
+        const solutions = compute24Fns[version](nums, ['+', '-', '*', '/'], target);
         // console.log('===solutions===');
         // console.log(solutions);
         setSolutions(Array.from(new Set(solutions).values()));
         console.log('======TIME COMPARATION======');
-        for (const [k, fn] of Object.entries(compute24Fns.current)) {
+        for (const [k, fn] of Object.entries(compute24Fns)) {
             console.time(k);
             fn(nums, ['+', '-', '*', '/'], target);
             console.timeEnd(k);
@@ -37,9 +38,6 @@ export default function Point24() {
         setNums(getRandomNum());
         setSolutions([]);
     };
-    React.useEffect(() => {
-        random();
-    }, [numCount]);
     return (
         <div className="flex flex-col gap-4">
             <RadioGroup
@@ -49,7 +47,7 @@ export default function Point24() {
                 }}
                 value={version}
             >
-                {Object.keys(compute24Fns.current).map((v, i) => (
+                {Object.keys(compute24Fns).map((v, i) => (
                     <div className="flex items-center space-x-2" key={i}>
                         <RadioGroupItem value={v} id={v} />
                         <Label htmlFor={v}>{v}</Label>
@@ -65,7 +63,11 @@ export default function Point24() {
                     value={numCount}
                     onChange={(e) => {
                         const num = Number(e.target.value);
-                        if (!Number.isNaN(num)) setNumCount(num);
+                        if (!Number.isNaN(num) && num !== numCount) {
+                            setNumCount(num);
+                            setNums(Array.from({ length: num }, () => randomNum(1, 10)));
+                            setSolutions([]);
+                        }
                     }}
                 />
             </div>

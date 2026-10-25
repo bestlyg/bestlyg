@@ -26,7 +26,11 @@ it('round-trips extended Excel conditional formatting with native UUID generatio
     await loaded.xlsx.load(bytes);
     const restored = loaded.getWorksheet('Native UUID')!;
     expect(restored.getCell('A2').value).toBe(2);
-    expect(restored.conditionalFormattings[0].rules[0]).toMatchObject({
+    // ExcelJS exposes this at runtime but omits it from Worksheet's declarations.
+    const { conditionalFormattings } = restored as ExcelJS.Worksheet & {
+        conditionalFormattings: ExcelJS.ConditionalFormattingOptions[];
+    };
+    expect(conditionalFormattings[0].rules[0]).toMatchObject({
         type: 'iconSet',
         iconSet: '3Stars',
     });

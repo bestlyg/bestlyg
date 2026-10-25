@@ -5,12 +5,12 @@ import url from 'url';
 
 const prefix = 'bestlyg/xidl';
 
-const resolve = (...p) =>
+const resolve = (...p: string[]) =>
     path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', ...p);
 
-const plugin = {
-    apply: xidl => {
-        xidl.hooks.output.afterGenCode.tapPromise(prefix, async code => {
+const plugin: Parameters<XIdlClient['use']>[0] = {
+    apply: (xidl) => {
+        xidl.hooks.output.afterGenCode.tapPromise(prefix, async (code) => {
             return [
                 `/* eslint-disable @typescript-eslint/no-namespace */`,
                 `/* eslint-disable @typescript-eslint/no-unused-vars */`,
@@ -21,7 +21,7 @@ const plugin = {
         });
     },
 };
-const getConfig = dirPath => {
+const getConfig = (dirPath: string) => {
     return {
         input: {
             filePath: resolve('proto/index.proto'),
@@ -41,6 +41,6 @@ async function main() {
     await xidlServer.output();
 }
 
-main().catch(err => {
+main().catch((err) => {
     console.log(err);
 });

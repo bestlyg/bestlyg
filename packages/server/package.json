@@ -25,9 +25,9 @@
         "test:debug": "cross-env RSTEST_DEBUG=1 rstest run",
         "test:e2e": "rstest run --config rstest.dist.config.mts",
         "test:dist": "rstest run --config rstest.dist.config.mts",
-        "create:problem": "tsx scripts/create-problem.ts",
-        "create:ledger": "tsx scripts/create-ledger.ts",
-        "create:xuan": "tsx scripts/create-xuan.ts"
+        "create:problem": "node scripts/create-problem.ts",
+        "create:ledger": "node scripts/create-ledger.ts",
+        "create:xuan": "node scripts/create-xuan.ts"
     },
     "dependencies": {
         "@bestlyg/client": "workspace:^",

@@ -23,7 +23,7 @@ export const problem: Omit<LeetcodeProblem, 'solutions'> & {
             time: 0,
             memory: 19.22,
             desc: '模拟',
-            code: fs.readFileSync(path.resolve(__dirname, 'code'), 'utf8'),
+            code: fs.readFileSync(path.resolve(import.meta.dirname, 'code'), 'utf8'),
         },
     ],
 };

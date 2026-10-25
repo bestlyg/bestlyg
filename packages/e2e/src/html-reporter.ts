@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Reporter } from '@rstest/core';
-import { PACKAGE_ROOT } from './paths';
+import { PACKAGE_ROOT } from './paths.ts';
 
 const escape = (value: string) =>
     value.replace(

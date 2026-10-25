@@ -1,14 +1,14 @@
 import _ from 'lodash';
-import { useState, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { Button } from '@/shadcn/ui/button';
 import { Separator } from '@/shadcn/ui/separator';
 import { Checkbox } from '@/shadcn/ui/checkbox';
 
 export function RandomItem() {
-    const [data, setData] = useState(new Map<HTMLElement, HTMLElement[]>());
-    const [checkedList, setCheckedList] = useState<string[][]>([]);
-    useEffect(() => {
-        const doc: HTMLElement | null = document.querySelector('.markdown-body');
+    const [data, setData] = useState<Map<HTMLElement, HTMLElement[]> | null>(null);
+    const readMarkdown = useCallback((node: HTMLDivElement | null) => {
+        if (!node) return;
+        const doc = node.closest('.markdown-body') ?? document.querySelector('.markdown-body');
         if (!doc) return;
         // let currentKey = null;
         let currentList: HTMLElement[] = [];
@@ -29,8 +29,14 @@ export function RandomItem() {
                 }
             });
         setData(map);
-        setCheckedList(Array.from(map.values()).map((arr) => arr.map((dom) => dom.innerText)));
     }, []);
+    return <div ref={readMarkdown}>{data && <RandomItemContent data={data} />}</div>;
+}
+
+function RandomItemContent({ data }: { data: Map<HTMLElement, HTMLElement[]> }) {
+    const [checkedList, setCheckedList] = useState(() =>
+        Array.from(data.values()).map((arr) => arr.map((dom) => dom.innerText)),
+    );
     const [cur, setCur] = useState<any>(null);
     // console.log({ data, checkedList, cur });
     return (

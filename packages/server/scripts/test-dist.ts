@@ -15,24 +15,26 @@ export async function runDistSmoke(watchMode = false) {
     const { JwtService } = require('@nestjs/jwt');
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'bestlyg-dist-'));
     const databaseDir = path.join(tempRoot, 'postgres');
-    const pgCommand = (name) =>
+    const pgCommand = (name: string) =>
         process.env.PG_BINDIR ? path.join(process.env.PG_BINDIR, name) : name;
     let databaseStarted = false;
-    let child;
+    let child!: ReturnType<typeof spawn>;
     let output = '';
 
     async function freePort() {
         const server = net.createServer();
         server.listen(0, '127.0.0.1');
         await once(server, 'listening');
-        const { port } = server.address();
-        await new Promise((resolve, reject) =>
+        const address = server.address();
+        assert.ok(address && typeof address !== 'string');
+        const { port } = address;
+        await new Promise<void>((resolve, reject) =>
             server.close((err) => (err ? reject(err) : resolve())),
         );
         return port;
     }
 
-    function start(env, watch = false) {
+    function start(env: NodeJS.ProcessEnv, watch = false) {
         output = '';
         const args = watch
             ? [
@@ -54,7 +56,7 @@ export async function runDistSmoke(watchMode = false) {
             output += err.stack;
         });
         for (const stream of [child.stdout, child.stderr]) {
-            stream.on('data', (chunk) => {
+            stream?.on('data', (chunk) => {
                 output = (output + chunk).slice(-30_000);
             });
         }
@@ -63,7 +65,8 @@ export async function runDistSmoke(watchMode = false) {
     async function stop() {
         if (!child || child.exitCode !== null || child.signalCode !== null) return;
         const exited = once(child, 'exit');
-        const kill = (signal) => {
+        const kill = (signal: NodeJS.Signals) => {
+            if (!child.pid) return;
             if (process.platform === 'win32') {
                 execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {
                     stdio: 'ignore',
@@ -72,7 +75,7 @@ export async function runDistSmoke(watchMode = false) {
                 try {
                     process.kill(-child.pid, signal);
                 } catch (error) {
-                    if (error.code !== 'ESRCH') throw error;
+                    if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error;
                 }
             }
         };
@@ -214,7 +217,7 @@ export async function runDistSmoke(watchMode = false) {
         }
         assert.ok(ready, 'Built server must listen and resolve injected providers');
 
-        const json = async (route, options) =>
+        const json = async (route: string, options: RequestInit = {}) =>
             (
                 await fetch(baseURL + route, { ...options, signal: AbortSignal.timeout(5_000) })
             ).json();
@@ -294,7 +297,7 @@ export async function runDistSmoke(watchMode = false) {
             body: JSON.stringify({ data: 'ok', sleepTime: 0 }),
             signal: AbortSignal.timeout(5_000),
         });
-        assert.match(sse.headers.get('content-type'), /text\/event-stream/);
+        assert.match(sse.headers.get('content-type') ?? '', /text\/event-stream/);
         assert.match(await sse.text(), /data:/);
         assert.match(await (await fetch(`${baseURL}/web/index.html`)).text(), /dist smoke static/);
         assert.equal((await fetch(`${baseURL}/`)).status, 200, 'Client assets must be served');

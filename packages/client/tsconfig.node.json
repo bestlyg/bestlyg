@@ -8,7 +8,9 @@
 
         /* Bundler mode */
         "moduleResolution": "bundler",
+        "allowJs": true,
         "allowImportingTsExtensions": true,
+        "erasableSyntaxOnly": true,
         "isolatedModules": true,
         "moduleDetection": "force",
         "noEmit": true,
@@ -20,5 +22,5 @@
         "noFallthroughCasesInSwitch": true,
         "noUncheckedSideEffectImports": true
     },
-    "include": ["vite.config.ts"]
+    "include": ["*.config.ts", "scripts/**/*.ts"]
 }

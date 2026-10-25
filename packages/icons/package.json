@@ -31,7 +31,7 @@
         "./package.json": "./package.json"
     },
     "scripts": {
-        "dump": "node scripts/dump-svg.mjs -p ~/Downloads/库 && pnpm -w lint && node scripts/update-log.mjs",
+        "dump": "node scripts/dump-svg.ts -p ~/Downloads/库 && pnpm -w lint && node scripts/update-log.ts",
         "lint": "tsc --noEmit",
         "lint:ci": "pnpm lint",
         "prepublishOnly": "pnpm build",

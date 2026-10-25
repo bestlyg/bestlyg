@@ -9,7 +9,7 @@
     "author": "bestlyg@foxmail.com",
     "type": "module",
     "scripts": {
-        "start": "tsx src/index.ts",
+        "start": "node src/index.ts",
         "build": "echo 'playground build'",
         "test": "rstest run",
         "test:watch": "rstest watch"

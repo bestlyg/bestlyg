@@ -2,8 +2,8 @@ import { z, type ZodType } from 'zod';
 import {
     applyTargetEnvOverrides,
     loadTargetEnvOverridesFromEnv,
-} from '../../src/target-env-overrides';
-import type { BestlygE2ETargetEnvironmentConfig } from '../../src/types';
+} from '../../src/target-env-overrides.ts';
+import type { BestlygE2ETargetEnvironmentConfig } from '../../src/types.ts';
 
 export interface BestlygTargetEnvironmentConfig extends BestlygE2ETargetEnvironmentConfig {
     apiURL?: string;

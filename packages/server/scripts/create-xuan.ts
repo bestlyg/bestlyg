@@ -1,5 +1,5 @@
-import { createRequest, createXuanData } from './utils';
-import { data } from '../temp/xuan';
+import { createRequest, createXuanData } from './utils.ts';
+import { data } from '../temp/xuan.ts';
 
 async function main() {
     const request = await createRequest();

@@ -1,7 +1,7 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
 import dayjs from 'dayjs';
-import axios, { AxiosInstance } from 'axios';
+import axios, { type AxiosInstance } from 'axios';
 import { CWD, ConfigurationSchema, getConfiguration } from '@bestlyg/server-shared';
 import type { Ledger, LeetcodeProblem, Xuan, LeetcodeSolution } from '@bestlyg/core-shared';
 

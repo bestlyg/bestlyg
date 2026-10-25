@@ -1,12 +1,11 @@
 import { ResumeGenerator } from 'md2resume';
-import { debounce } from 'lodash';
 import { Button, Radio, Space, Modal, Input } from 'antd';
 import ResizeObserver from 'rc-resize-observer';
 import { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import templateStyles from './template.module.less';
 import resumeStyles from './resume.module.less';
 import clsx from 'clsx';
-import { useControllableValue, useRequest, useToggle } from 'ahooks';
+import { useControllableValue, useRequest, useToggle, useDebounceFn } from 'ahooks';
 import {
     ResumePageType,
     heightA4,
@@ -65,33 +64,41 @@ export default function Resume() {
             setHTML(html);
         }
         void run();
-        setSize(a4SizeInPixels());
     }, [resumeSource]);
-    const renderToPage = debounce(() => {
-        if (!resumeRef.current) return;
-        if (resumePageType === ResumePageType.SinglePage) {
-            resumeRef.current.innerHTML = html;
-            renderToSinglePage({
-                container: resumeRef.current,
-                html,
-            });
-        } else if (resumePageType === ResumePageType.MultiPage) {
-            renderToMultiPage({
-                container: resumeRef.current,
-                html,
-                getPageHeight: (count) =>
-                    count === 1 ? size.height - paddingA4 : size.height - 2 * paddingA4,
-            });
-        }
-    }, 300);
+    const { run: renderToPage } = useDebounceFn(
+        () => {
+            if (!resumeRef.current) return;
+            if (resumePageType === ResumePageType.SinglePage) {
+                resumeRef.current.innerHTML = html;
+                renderToSinglePage({
+                    container: resumeRef.current,
+                    html,
+                });
+            } else if (resumePageType === ResumePageType.MultiPage) {
+                renderToMultiPage({
+                    container: resumeRef.current,
+                    html,
+                    getPageHeight: (count) =>
+                        count === 1 ? size.height - paddingA4 : size.height - 2 * paddingA4,
+                });
+            }
+        },
+        { wait: 300 },
+    );
     useLayoutEffect(() => {
         renderToPage();
-    }, [resumePageType, html]);
+    }, [renderToPage, resumePageType, html, size]);
     const [downloadPDF, setDownloadPDF] = useState(false);
     return (
         <>
             <ResizeObserver
                 onResize={() => {
+                    const nextSize = a4SizeInPixels();
+                    setSize((previous) =>
+                        previous.width === nextSize.width && previous.height === nextSize.height
+                            ? previous
+                            : nextSize,
+                    );
                     renderToPage();
                 }}
             >

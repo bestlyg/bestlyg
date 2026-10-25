@@ -57,7 +57,7 @@ describe('ZodModel', () => {
 
         expect(Object.keys(user)).toEqual(['id', 'name']);
         expect(Object.getOwnPropertySymbols(user)).toEqual([]);
-        expect({ ...user }).toEqual({ id: 1, name: 'anonymous' });
+        expect(Object.fromEntries(Object.entries(user))).toEqual({ id: 1, name: 'anonymous' });
         expect(JSON.stringify(user)).toBe('{"id":1,"name":"anonymous"}');
     });
 

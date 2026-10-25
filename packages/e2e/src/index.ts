@@ -6,13 +6,13 @@ export {
     listScripts,
     loadConfig,
     normalizeScriptProjects,
-} from './config';
-export { buildRstestConfig } from './rstest';
+} from './config.ts';
+export { buildRstestConfig } from './rstest.ts';
 export {
     applyTargetEnvOverrides,
     BESTLYG_E2E_TARGET_ENV_OVERRIDES,
     loadTargetEnvOverridesFromEnv,
     parseTargetEnvOverrideArgs,
     serializeTargetEnvOverrides,
-} from './target-env-overrides';
-export * from './types';
+} from './target-env-overrides.ts';
+export * from './types.ts';

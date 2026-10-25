@@ -7,9 +7,9 @@ import {
     getScriptConfig,
     loadConfig,
     normalizeScriptProjects,
-} from './config';
-import { PACKAGE_ROOT } from './paths';
-import { HtmlReporter } from './html-reporter';
+} from './config.ts';
+import { PACKAGE_ROOT } from './paths.ts';
+import { HtmlReporter } from './html-reporter.ts';
 
 export async function buildRstestConfig(): Promise<RstestConfig> {
     const projectName = process.env.BESTLYG_E2E_PROJECT ?? 'bestlyg';

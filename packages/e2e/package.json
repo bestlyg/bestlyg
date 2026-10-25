@@ -18,9 +18,9 @@
         "lint:ci": "pnpm lint",
         "prepublishOnly": "pnpm build",
         "build": "rslib build",
-        "e2e": "tsx src/cli.ts",
-        "e2e:run": "tsx src/cli.ts run",
-        "e2e:list": "tsx src/cli.ts list",
+        "e2e": "node src/cli.ts",
+        "e2e:run": "node src/cli.ts run",
+        "e2e:list": "node src/cli.ts list",
         "install:browsers": "playwright install chromium",
         "test": "rstest run",
         "test:watch": "rstest watch"

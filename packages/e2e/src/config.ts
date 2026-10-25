@@ -2,13 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig as loadConfigInternal } from 'c12';
 import { createDefu } from 'defu';
-import { PACKAGE_ROOT, PROJECTS_ROOT } from './paths';
+import { PACKAGE_ROOT, PROJECTS_ROOT } from './paths.ts';
 import type {
     BestlygE2EConfig,
     BestlygE2EProjectConfig,
     BestlygE2EScriptConfig,
     LoadConfigOptions,
-} from './types';
+} from './types.ts';
 
 const mergeConfigValues = createDefu((target, key, value) => {
     if (Array.isArray(target[key]) && Array.isArray(value)) {

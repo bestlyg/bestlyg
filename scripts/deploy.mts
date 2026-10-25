@@ -17,7 +17,7 @@ dotenv.config({ path: resolve(envFileName) });
 
 const config = ConfigurationSchema.parse(getConfiguration());
 
-const run = async (cmd) => {
+const run = async (cmd: string) => {
     logger.info(cmd);
     execSync(cmd, { stdio: 'inherit' });
     // await $`${cmd}`.stdio('inherit', 'inherit', 'inherit');

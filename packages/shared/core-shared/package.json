@@ -27,7 +27,7 @@
         }
     },
     "scripts": {
-        "build:idl": "node scripts/idl.mjs",
+        "build:idl": "node scripts/idl.ts",
         "build": "rslib build",
         "dev": "rslib build --watch",
         "test": "rstest run",

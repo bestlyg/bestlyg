@@ -1,5 +1,5 @@
 import { test } from '@rstest/core';
-import { runDistSmoke } from '../scripts/test-dist.mjs';
+import { runDistSmoke } from '../scripts/test-dist.ts';
 
 test('production bundle starts and serves real database requests', async () => {
     await runDistSmoke();

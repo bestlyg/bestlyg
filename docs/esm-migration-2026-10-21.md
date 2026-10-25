@@ -8,7 +8,7 @@
 - 13 个 Less 插件包由 tsc + CommonJS 包装器改为 Rslib ESM 构建，输出目录统一为 `dist`。访问器显式接收当前 Less 编译器，移除全局加载桥接。自定义函数采用明确的注册键，避免构建器删除函数名后注册失效。
 - icons 使用 Rslib bundleless 构建，所有图标的独立导出路径保留，JavaScript 后缀改为 `.mjs`。
 - 服务端输出 `main.mjs` 和 `.mjs` 分块；外部依赖通过原生 ESM 导入。Express 的类型导入显式标为 `import type`，Lodash omit 使用默认导入，Nodemailer 使用默认导入。
-- Nest CLI 12 仍用扩展名缺省的路径启动应用，`scripts/start-esm.mjs` 将该入口转为 `.mjs` 并转发 Node 调试参数、退出状态和终止信号。PM2 的配置格式不变，仅将 script 路径调整到 `main.mjs`。
+- Nest CLI 12 仍用扩展名缺省的路径启动应用，`scripts/start-esm.ts` 将该入口转为 `.mjs` 并转发 Node 调试参数、退出状态和终止信号。该辅助脚本现由 Node.js 24 原生执行 TypeScript。PM2 的配置格式不变，仅将 script 路径调整到 `main.mjs`。
 - cscet、package-json-extension 的命令包装器改为 `.mjs`，同步 bin 路径与测试。
 - `@bestlyg/cli` 原有 best bin 指向不存在的 `dist/esm/index.js` 和已删除的 `Cli` 类，因此移除这个失效命令。现有 `best` / `_best` 库导出及 `@bestlyg/cli/globals` 保留；本次未新增命令功能。
 - `@xidl/playground` 只执行 TS 源码，移除从未生成的旧 dist 发布入口。`@bestlyg/xidl/plugins` 显式声明构建产物已有的三个辅助函数导出，保证运行时与类型一致。

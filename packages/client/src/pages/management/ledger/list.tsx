@@ -30,7 +30,7 @@ async function fetchLedgers({
 
 export default function LedgerList() {
     const [pageParam, setPageParam] = React.useState(new PageParam(1, 5));
-    const [param, setParam] = React.useState<{ date?: Date }>({ date: new Date() });
+    const [param, setParam] = React.useState<{ date?: Date }>(() => ({ date: new Date() }));
     const { data, loading } = useRequest(() => fetchLedgers({ pageParam, param }), {
         refreshDeps: [pageParam, param],
     });

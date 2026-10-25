@@ -10,7 +10,7 @@
     },
     "type": "module",
     "scripts": {
-        "fork": "node scripts/fork.mjs"
+        "fork": "node scripts/fork.ts"
     },
     "devDependencies": {
         "@bestlyg/server-shared": "workspace:^",

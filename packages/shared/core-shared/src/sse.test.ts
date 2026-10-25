@@ -198,7 +198,9 @@ describe('EventSource', () => {
             ],
         });
 
-        const headers = new Headers((fetchMock.mock.calls[0]?.[1] as RequestInit).headers);
+        const headers = new Headers(
+            (fetchMock.mock.calls[0]?.[1] as RequestInit | undefined)?.headers,
+        );
         expect(headers.get('content-type')).toBe('text/plain');
         expect(headers.get('traceid')).toBe('caller-trace');
         expect(onError).toHaveBeenCalledWith(new Error('Request limit exceeded'));

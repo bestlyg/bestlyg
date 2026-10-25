@@ -1,5 +1,5 @@
-import { createLedger, createRequest } from './utils';
-import { data } from '../temp/ledger';
+import { createLedger, createRequest } from './utils.ts';
+import { data } from '../temp/ledger.ts';
 
 async function main() {
     const request = await createRequest();

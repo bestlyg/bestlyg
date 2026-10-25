@@ -1,6 +1,6 @@
 import { Command, Help } from 'commander';
-import { loadConfig, listProjects, listScripts } from './config';
-import { runRstest } from './runner';
+import { loadConfig, listProjects, listScripts } from './config.ts';
+import { runRstest } from './runner.ts';
 
 interface RunCommandOptions {
     project?: string;

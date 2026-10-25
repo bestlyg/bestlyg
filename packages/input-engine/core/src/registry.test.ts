@@ -58,7 +58,12 @@ describe('input-engine core registry and presets', () => {
         ];
 
         expect(
-            resolveInputEnginePluginContributions(plugins, 'menu', {
+            resolveInputEnginePluginContributions<
+                TestContext,
+                'menu' | 'toolbar',
+                TestContribution,
+                TestPlugin
+            >(plugins, 'menu', {
                 device: 'desktop',
                 enabled: true,
             }).map((item) => item.contribution.value),
@@ -69,7 +74,12 @@ describe('input-engine core registry and presets', () => {
         const plugins: TestPlugin[] = [{ id: 'legacy', slots: ['menu'] }];
 
         expect(
-            resolveInputEnginePluginContributions(plugins, 'menu', { device: 'desktop' }),
+            resolveInputEnginePluginContributions<
+                TestContext,
+                'menu' | 'toolbar',
+                TestContribution,
+                TestPlugin
+            >(plugins, 'menu', { device: 'desktop' }),
         ).toEqual([]);
     });
 

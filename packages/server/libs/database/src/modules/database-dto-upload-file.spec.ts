@@ -1,4 +1,4 @@
-import { describe, test, it, expect, rs } from '@rstest/core';
+import { describe, it, expect, rs } from '@rstest/core';
 
 import { BadRequestException } from '@nestjs/common';
 import { PageParam } from '@bestlyg/server-shared';
@@ -180,7 +180,7 @@ describe('database dto and upload file helpers', () => {
         const worksheet = workbook.worksheets[0];
 
         expect(worksheet.getRow(1).values).toEqual([
-            ,
+            undefined,
             'id',
             'createdTime',
             'updatedTime',
