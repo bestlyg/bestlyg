@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bestlyg"
+version = "0.0.1"
+description = "A unified Python interface for text memory and temporary workspaces"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "best-memory~=0.0.1",
+    "best-sandbox~=0.0.1",
+]
+
+[project.urls]
+Repository = "https://github.com/bestlyg/bestlyg"

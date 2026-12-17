@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "best-sandbox"
+version = "0.0.1"
+description = "Temporary workspaces for reading and writing scratch files"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/bestlyg/bestlyg/tree/master/pypi/best-sandbox"

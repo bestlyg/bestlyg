@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bestlyg-python-template"
+version = "0.0.1"
+description = "Generate a buildable Python project with a src layout"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+bestlyg-python-template = "bestlyg_python_template.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/bestlyg/bestlyg"

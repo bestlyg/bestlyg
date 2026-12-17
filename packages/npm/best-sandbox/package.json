@@ -1,0 +1,15 @@
+{
+    "name": "best-sandbox",
+    "version": "0.0.1",
+    "description": "Initial npm package for BestSandbox",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/bestlyg/bestlyg.git",
+        "directory": "packages/npm/best-sandbox"
+    },
+    "files": ["README.md"],
+    "publishConfig": {
+        "access": "public"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "name": "best-memory",
+    "version": "0.0.1",
+    "description": "Initial npm package for BestMemory",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/bestlyg/bestlyg.git",
+        "directory": "packages/npm/best-memory"
+    },
+    "files": ["README.md"],
+    "publishConfig": {
+        "access": "public"
+    }
+}
